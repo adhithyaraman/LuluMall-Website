@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lulu Mall - Kochi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d; 
+            --light-bg: #f8f9fa; 
+            --dark-text: #343a40;
+            --white: #ffffff;
+            --navbar-bg: #ffffff;
+            --footer-bg: #343a40;
+            --card-bg: #ffffff;
+            --card-border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+            overflow-x: hidden; 
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .animate-on-load {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0; 
+        }
+        .header-top .logo { animation-delay: 0.2s; }
+        .header-top .locations { animation-delay: 0.4s; }
+        .main-nav-container { animation-delay: 0.6s; }
+        .hero-section { animation-delay: 0.8s; }
+        #offers-section .card:nth-child(1) { animation-delay: 1.0s; animation: slideInLeft 0.8s ease-out forwards; }
+        #offers-section .card:nth-child(2) { animation-delay: 1.2s; animation: fadeIn 0.8s ease-out forwards; }
+        #offers-section .card:nth-child(3) { animation-delay: 1.4s; animation: slideInRight 0.8s ease-out forwards; }
+        #interested-content { animation-delay: 1.6s; }
+        footer { animation-delay: 1.8s; }
+
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--navbar-bg);
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-top .logo img {
+            height: 50px;
+            vertical-align: middle;
+        }
+
+        .header-top .logo span {
+            display: block;
+            font-size: 0.8em;
+            color: var(--secondary-color);
+            margin-top: 2px;
+            text-align: center;
+        }
+
+        .header-top .locations {
+            position: relative;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .header-top .locations:hover {
+            background-color: #f0f0f0;
+        }
+
+        .header-top .locations span {
+            margin-right: 5px;
+            font-weight: 600;
+        }
+
+        .header-top .locations .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--white);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            right: 0;
+            top: 100%;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .header-top .locations .dropdown-content a {
+            color: var(--dark-text);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .header-top .locations .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .header-top .locations.active .dropdown-content {
+            display: block;
+        }
+
+        .main-nav-container {
+            background-color: var(--navbar-bg);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hamburger-menu {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--dark-text);
+            cursor: pointer;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            
+            z-index: 10; 
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            color: var(--dark-text);
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+       
+        .hero-section {
+            width: 100%;
+            height: 60vh; 
+            background: url('kochi-mall-aerial.jpg') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, rgba(248, 249, 250, 1), rgba(248, 249, 250, 0)); /* Matches body background */
+            z-index: 1;
+        }
+
+        
+        #offers-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--light-bg);
+            position: relative;
+            z-index: 2; 
+        }
+
+        #offers-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--dark-text);
+            animation: fadeIn 0.8s ease-out forwards;
+            animation-delay: 0.9s;
+            opacity: 0;
+        }
+
+        .offer-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; 
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 350px; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            opacity: 0; 
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-image-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        .card-meta {
+            font-size: 0.9em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .card-meta span {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .card-meta .status.open { color: green; font-weight: bold; }
+        .card-meta .status.closed { color: red; font-weight: bold; }
+
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #0056b3; 
+        }
+
+        #interested-content {
+            background-color: #f0f4f7;
+            padding: 80px 0;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        #interested-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-text);
+        }
+
+        #interested-content p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            padding: 60px 0 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: space-around;
+            gap: 40px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 280px; 
+            padding: 0 20px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-section p,
+        .footer-section ul li a {
+            color: #ccc;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form input[type="tel"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background-color: #444;
+            color: var(--white);
+            font-size: 1em;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #bbb;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background-color: #0056b3;
+        }
+
+        .map-container {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            height: 300px; 
+            width: 100%;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-nav-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .mobile-nav-sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px; 
+            width: 300px;
+            height: 100%;
+            background-color: var(--navbar-bg);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+            z-index: 1002;
+            transition: left 0.3s ease;
+            padding-top: 60px; 
+        }
+
+        .mobile-nav-sidebar.active {
+            left: 0;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2rem;
+            color: var(--dark-text);
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            padding: 20px;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 15px;
+        }
+
+        .mobile-nav-links li a {
+            display: block;
+            padding: 10px 0;
+            color: var(--dark-text);
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-links li a:hover {
+            color: var(--primary-color);
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none; 
+            }
+
+            .hamburger-menu {
+                display: block; 
+            }
+
+            .main-nav {
+                justify-content: flex-end; 
+            }
+
+            .header-top {
+                padding: 10px 20px;
+            }
+
+            .header-top .logo img {
+                height: 40px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-section {
+                height: 50vh;
+            }
+
+            .offer-cards {
+                flex-direction: column; 
+                align-items: center;
+            }
+
+            .card {
+                width: 90%; 
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .header-top .locations {
+                align-self: flex-end; 
+            }
+
+            .main-nav-container {
+                padding: 10px 0;
+            }
+            .main-nav {
+                justify-content: space-between;
+            }
+            .hamburger-menu {
+                left: 10px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .footer-section {
+                width: 90%;
+                text-align: center;
+            }
+
+            .map-container {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            #offers-section h2 {
+                font-size: 2rem;
+            }
+
+            .card-content h3 {
+                font-size: 1.2rem;
+            }
+            }
+            .header-top .locations {
+    position: relative; 
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+.header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background-color: var(--navbar-bg);
+        border-bottom: 1px solid #eee;
+        position: relative; 
+        z-index: 1002; 
+    }
+
+    .header-top .locations {
+        position: relative;
+        cursor: pointer;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    .header-top .locations:hover {
+        background-color: #f0f0f0;
+    }
+
+    .header-top .locations span {
+        margin-right: 5px;
+        font-weight: 600;
+    }
+
+    .header-top .locations .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        margin-top: 8px;
+        background-color: var(--white);
+        min-width: 160px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+        z-index: 1003;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .header-top .locations .dropdown-content a {
+        color: var(--dark-text);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        transition: background 0.2s;
+    }
+
+    .header-top .locations .dropdown-content a:hover {
+        background-color: #f1f1f1;
+    }
+
+    .header-top .locations.active .dropdown-content {
+        display: block;
+    }
+
+    @media (max-width: 768px) {
+        .header-top .locations .dropdown-content {
+            right: 0;
+            left: auto;
+        }
+    }
+
+.header-top .locations .dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0; 
+    top: 100%; 
+    margin-top: 8px;
+    background-color: var(--white);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1003;
+    border-radius: 5px;
+    overflow: hidden;
+}
+.ar {
+    background-image: url("https://media.istockphoto.com/id/1012166962/photo/empty-shopping-centre-in-sunset-dubai.webp?a=1&b=1&s=612x612&w=0&k=20&c=z9PvanL3xWs_JQtve1vHhtiSA93eQba-nN1yzSpxWcw=");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+
+    </style>
+</head>
+<body>
+    <section class="ar">
+
+     <header class="header-top animate-on-load">
+    <div class="logo">
+      <img src="https://www.kochi.lulumall.in/wp-content/uploads/2024/08/cropped-lulukochilogo.png" alt="Lulu Mall Logo">
+      <span>World of Happiness</span>
+      <span>Kochi</span>
+    </div>
+    <div class="locations" id="locationsDropdown">
+      <span>Locations</span> <i class="fas fa-chevron-down"></i>
+      <div class="dropdown-content">
+        <a href="kochi.html">Kochi</a>
+        <a href="bengaluru.html">Bengaluru</a>
+        <a href="lucknow.html">Lucknow</a>
+        <a href="hyderabad.html">Hyderabad</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav-container animate-on-load">
+    <div class="main-nav container">
+      <div class="hamburger-menu" id="hamburgerMenu">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Dine</a></li>
+        <li><a href="#">Entertainment</a></li>
+        <li><a href="#">Offers</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Movies</a></li>
+      </ul>
+    </div>
+  </nav>
+
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav-sidebar" id="mobileNavSidebar">
+        <div class="mobile-nav-close" id="mobileNavClose"><i class="fas fa-times"></i></div>
+        <ul class="mobile-nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Dine</a></li>
+            <li><a href="#">Entertainment</a></li>
+            <li><a href="#">Offers</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Movies</a></li>
+        </ul>
+    </div>
+
+    <section class="hero-section animate-on-load">
+        </section>
+        </section>
+
+    <section id="offers-section">
+        <div class="container">
+            <h2 class="animate-on-load">Exciting Offers & Events at Lulu Mall Kochi!</h2>
+            <div class="offer-cards">
+                <div class="card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1680701572823-226cfd6142ce?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bHVsdW1hbGx8ZW58MHx8MHx8fDA%3D" alt="Offer Image 1" class="card-image">
+                    </div>
+                    <div class="card-content">
+                        <h3>Grand Shopping Festival</h3>
+                        <div class="card-meta">
+                            <span class="status open">Status: Open</span>
+                            <span>Time: 10:00 AM - 10:00 PM (Daily)</span>
+                            <span>Place: All Retail Outlets</span>
+                        </div>
+                        <p>Get amazing discounts and cashback offers on your favorite brands. Don't miss out on the biggest sale of the season!</p>
+                        <button class="btn">View Offer</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-image-container">
+                        <img src="https://media.istockphoto.com/id/2133221231/photo/dramatic-view-of-shopping-mall-interior.webp?a=1&b=1&s=612x612&w=0&k=20&c=p6u3R-lY_90mFVypoI32entW0PykXQ5TJ-CPnqGFSxA=" alt="Offer Image 2" class="card-image">
+                    </div>
+                    <div class="card-content">
+                        <h3>Food Fiesta Extravaganza</h3>
+                        <div class="card-meta">
+                            <span class="status closed">Status: Closed for today</span>
+                            <span>Time: 11:00 AM - 11:00 PM (Weekends)</span>
+                            <span>Place: Food Court Area</span>
+                        </div>
+                        <p>Savor delicious cuisines from around the world. Special menus and deals from top restaurants and cafes.</p>
+                        <button class="btn">View Offer</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-image-container">
+                        <img src="https://media.istockphoto.com/id/949404056/photo/3d-render-of-shopping-mall-interior.webp?a=1&b=1&s=612x612&w=0&k=20&c=nLrFMYnrVPR-kMaEl66pV8PdZws9V2RMgacF7O7pRuI=" alt="Offer Image 3" class="card-image">
+                    </div>
+                    <div class="card-content">
+                        <h3>Kids Fun Zone - Summer Camp</h3>
+                        <div class="card-meta">
+                            <span class="status open">Status: Open</span>
+                            <span>Time: 10:00 AM - 08:00 PM (Mon-Fri)</span>
+                            <span>Place: Lulu Celebrate - Level 2</span>
+                        </div>
+                        <p>Engaging activities, games, and workshops for kids of all ages. Make their summer unforgettable!</p>
+                        <button class="btn">View Offer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interested-content" class="animate-on-load">
+        <div class="container">
+            <h2>Experience More at Lulu Mall Kochi</h2>
+            <p>Lulu Mall Kochi isn't just a shopping destination; it's a vibrant hub of entertainment, dining, and community events. From the latest blockbusters at PVR Cinemas to a wide array of international and local cuisines, and exciting family entertainment centers, there's always something new to discover. We host regular events, fashion shows, live performances, and seasonal festivals that make every visit a unique experience. Come and explore the world of happiness with us!</p>
+            <button class="btn">Explore All Features</button>
+        </div>
+    </section>
+
+    <footer class="animate-on-load">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><strong>Lulu Mall Kochi</strong></p>
+                <p>NH 66, Edappally, Kochi, Kerala 682024</p>
+                <p>Email: <a href="mailto:info@lulumall.in">info@lulumall.in</a></p>
+                <p>Phone: <a href="tel:+914842727777">+91 484 2727777</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Create a Ticket / Inquiry</h3>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Your Phone Number">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Inquiry:</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Type your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Create Ticket</button>
+                </form>
+            </div>
+
+            <div class="footer-section">
+                <h3>Our Location</h3>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.660144577884!2d76.31343751479836!3d10.030580975877843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080c655225c57b%3A0x8dd0742111d4e027!2sLulu%20Mall%2C%20Edappally!5e0!3m2!1sen!2sin!4v1678897850239!5m2!1sen!2sin"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2023 Lulu Mall. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hamburger Menu Functionality
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+            const mobileNavSidebar = document.getElementById('mobileNavSidebar');
+            const mobileNavClose = document.getElementById('mobileNavClose');
+
+            if (hamburgerMenu && mobileNavOverlay && mobileNavSidebar && mobileNavClose) {
+                hamburgerMenu.addEventListener('click', () => {
+                    mobileNavOverlay.classList.add('active');
+                    mobileNavSidebar.classList.add('active');
+                    document.body.style.overflowY = 'hidden'; // Prevent scrolling when sidebar is open
+                });
+
+                mobileNavClose.addEventListener('click', () => {
+                    mobileNavOverlay.classList.remove('active');
+                    mobileNavSidebar.classList.remove('active');
+                    document.body.style.overflowY = 'auto'; // Re-enable scrolling
+                });
+
+                mobileNavOverlay.addEventListener('click', () => {
+                    mobileNavOverlay.classList.remove('active');
+                    mobileNavSidebar.classList.remove('active');
+                    document.body.style.overflowY = 'auto';
+                });
+            }
+
+            // Locations Dropdown Functionality
+            const locationsDropdown = document.getElementById('locationsDropdown');
+            if (locationsDropdown) {
+                locationsDropdown.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+
+                // Close dropdown if clicked outside
+                window.addEventListener('click', function(event) {
+                    if (!event.target.closest('#locationsDropdown')) {
+                        locationsDropdown.classList.remove('active');
+                    }
+                });
+            }
+
+            // Smooth scrolling for navigation links (optional, if you add anchors)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Contact Form Submission (Placeholder)
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Ticket Created! (This is a placeholder. In a real application, data would be sent to a server.)');
+                    // Here you would typically send form data to a server using fetch() or XMLHttpRequest
+                    this.reset(); // Clear the form
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

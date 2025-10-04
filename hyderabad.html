@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lulu Mall – Hyderabad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+
+    :root {
+      --primary-color: #ff5733;     
+      --secondary-color: #6c757d;
+      --light-bg: #f8f9fa;
+      --dark-text: #343a40;
+      --white: #ffffff;
+      --navbar-bg: #ffffff;
+      --footer-bg: #222222;
+      --card-bg: #ffffff;
+      --card-border: #e0e0e0;
+      --section-padding: 60px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--dark-text);
+      background-color: var(--light-bg);
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: var(--primary-color);
+    }
+    ul {
+      list-style: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .animate {
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+    .animate.delay-1 { animation-delay: 0.3s; }
+    .animate.delay-2 { animation-delay: 0.6s; }
+    .animate.delay-3 { animation-delay: 0.9s; }
+    .animate.delay-4 { animation-delay: 1.2s; }
+    .animate.delay-5 { animation-delay: 1.5s; }
+
+    header.header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background-color: var(--navbar-bg);
+      border-bottom: 1px solid #eee;
+    }
+    .header-top .logo img {
+      height: 50px;
+    }
+    .header-top .logo span {
+      display: block;
+      font-size: 0.8em;
+      color: var(--secondary-color);
+    }
+    .header-top .locations {
+      position: relative;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+    .header-top .locations:hover {
+      background: #f0f0f0;
+    }
+    .header-top .locations .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: var(--white);
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      z-index: 10;
+      right: 0;
+      top: 100%;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .header-top .locations.active .dropdown-content {
+      display: block;
+    }
+    .header-top .locations .dropdown-content a {
+      padding: 12px 16px;
+      color: var(--dark-text);
+      display: block;
+      transition: background 0.2s;
+    }
+    .header-top .locations .dropdown-content a:hover {
+      background: #f1f1f1;
+    }
+
+    nav.main-nav-container {
+      background-color: var(--navbar-bg);
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+    }
+    .hamburger-menu {
+      display: none;
+      font-size: 1.8rem;
+      color: var(--dark-text);
+      cursor: pointer;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-links li a {
+      color: var(--dark-text);
+      font-weight: 600;
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s, border-bottom 0.3s;
+    }
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .mobile-nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 2000;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .mobile-nav-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+    .mobile-nav-sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 300px;
+      height: 100%;
+      background: var(--navbar-bg);
+      z-index: 2001;
+      transition: left 0.3s;
+      padding-top: 60px;
+    }
+    .mobile-nav-sidebar.active {
+      left: 0;
+    }
+    .mobile-nav-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--dark-text);
+    }
+    .mobile-nav-links {
+      padding: 20px;
+    }
+    .mobile-nav-links li {
+      margin-bottom: 20px;
+    }
+    .mobile-nav-links li a {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .hero-section {
+      width: 100%;
+      height: 65vh;
+      background: url('hyderabad-mall-hero.jpg') no-repeat center center/cover;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--white);
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(to top, var(--light-bg), transparent);
+    }
+    .hero-text {
+      text-align: center;
+      z-index: 1;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+      animation-delay: 0.8s;
+    }
+    .hero-btn {
+      margin-top: 25px;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+      animation-delay: 1.1s;
+    }
+    .hero-btn button {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .hero-btn button:hover {
+      background: #e0462a;
+    }
+
+    #features {
+      padding: var(--section-padding) 0;
+      background: var(--white);
+    }
+    #features .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+    #features .feature-image {
+      flex: 1 1 400px;
+      overflow: hidden;
+    }
+    #features .feature-image img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.4s;
+    }
+    #features .feature-image:hover img {
+      transform: scale(1.05);
+    }
+    #features .feature-text {
+      flex: 1 1 400px;
+      color: var(--dark-text);
+    }
+    #features .feature-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeIn 1s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+    #features .feature-text p {
+      line-height: 1.8;
+      color: var(--secondary-color);
+      opacity: 0;
+      animation: fadeIn 1s ease-out forwards;
+      animation-delay: 0.8s;
+    }
+
+
+    #offers {
+      padding: var(--section-padding) 0;
+      background: var(--light-bg);
+    }
+    #offers h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: var(--dark-text);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .offer-cards {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .offer-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 320px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+    }
+    .offer-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .offer-card:nth-child(1) { animation: slideInLeft 0.8s ease-out forwards; animation-delay: 0.5s; }
+    .offer-card:nth-child(2) { animation: fadeIn 0.8s ease-out forwards; animation-delay: 0.8s; }
+    .offer-card:nth-child(3) { animation: slideInRight 0.8s ease-out forwards; animation-delay: 1.1s; }
+    .offer-card .card-image {
+      height: 200px;
+      overflow: hidden;
+    }
+    .offer-card .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .offer-card:hover .card-image img {
+      transform: scale(1.05);
+    }
+    .offer-card .card-content {
+      padding: 20px;
+    }
+    .offer-card .card-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .offer-card .card-content .meta {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: var(--secondary-color);
+    }
+    .offer-card .card-content p {
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      color: var(--dark-text);
+    }
+    .offer-card .card-content .btn {
+      display: inline-block;
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 10px 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .offer-card .card-content .btn:hover {
+      background: #e0462a;
+    }
+
+    #amenities {
+      padding: var(--section-padding) 0;
+      background: var(--white);
+      text-align: center;
+    }
+    #amenities h2 {
+      font-size: 2.4rem;
+      margin-bottom: 30px;
+      color: var(--dark-text);
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+    }
+    .amenities-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .amenity {
+      flex: 0 0 180px;
+      background: var(--light-bg);
+      border-radius: 10px;
+      padding: 30px 20px;
+      transition: transform 0.3s;
+      opacity: 0;
+      animation: fadeInUp 0.8s forwards;
+    }
+    .amenity:nth-child(1) { animation-delay: 0.4s; }
+    .amenity:nth-child(2) { animation-delay: 0.6s; }
+    .amenity:nth-child(3) { animation-delay: 0.8s; }
+    .amenity:nth-child(4) { animation-delay: 1.0s; }
+    .amenity:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .amenity i {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+    }
+    .amenity h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .amenity p {
+      font-size: 0.9rem;
+      color: var(--secondary-color);
+    }
+
+    footer {
+      background: var(--footer-bg);
+      color: var(--white);
+      padding: var(--section-padding) 0 30px;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .footer-section {
+      flex: 1;
+      min-width: 260px;
+    }
+    .footer-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+    .footer-section a {
+      color: #ccc;
+      display: block;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+    .footer-section a:hover {
+      color: var(--primary-color);
+    }
+    .footer-section p {
+      color: #bbb;
+      margin-bottom: 10px;
+    }
+    .map-container {
+      border-radius: 10px;
+      overflow: hidden;
+      height: 260px;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #444;
+      font-size: 0.9rem;
+      color: #aaa;
+      text-align: center;
+    }
+
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger-menu {
+        display: block;
+      }
+    }
+    @media (max-width: 768px) {
+      #features .container {
+        flex-direction: column;
+      }
+      .offer-cards {
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 576px) {
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      .hero-text p {
+        font-size: 1rem;
+      }
+      .amenity {
+        flex: 1 1 140px;
+        padding: 20px;
+      }
+    }
+        .header-top {
+                position: relative;
+                z-index: 1100;
+            }
+            .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 20px;
+                background-color: var(--navbar-bg);
+                border-bottom: 1px solid #eee;
+                position: relative;     
+                z-index: 1100;       
+            }
+            .ar {
+    background-image: url("https://media.istockphoto.com/id/1012166962/photo/empty-shopping-centre-in-sunset-dubai.webp?a=1&b=1&s=612x612&w=0&k=20&c=z9PvanL3xWs_JQtve1vHhtiSA93eQba-nN1yzSpxWcw=");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+            
+  </style>
+</head>
+<body>
+<section class="ar">
+  <header class="header-top animate-on-load">
+        <div class="logo">
+            <img src="https://www.kochi.lulumall.in/wp-content/uploads/2024/08/cropped-lulukochilogo.png" alt="Lulu Mall Logo">
+            <span>World of Happiness</span>
+            <span>Kochi</span>
+        </div>
+        <div class="locations" id="locationsDropdown">
+            <span>Locations</span> <i class="fas fa-chevron-down"></i>
+            <div class="dropdown-content">
+                <a href="kochi.html">Kochi</a>
+                <a href="bengaluru.html">Bengaluru</a>
+                <a href="lucknow.html">Lucknow</a>
+                <a href="hyderabad.html">Hyderabad</a>
+                </div>
+        </div>
+    </header>
+
+    <nav class="main-nav-container animate-on-load">
+        <div class="main-nav container">
+            <div class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Dine</a></li>
+                <li><a href="#">Entertainment</a></li>
+                <li><a href="#">Offers</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Movies</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav-sidebar" id="mobileNavSidebar">
+    <div class="mobile-nav-close" id="mobileNavClose"><i class="fas fa-times"></i></div>
+    <ul class="mobile-nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#features">About</a></li>
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+
+  <section class="hero-section">
+    <div class="hero-text">
+      <h1>Welcome to Lulu Mall Hyderabad</h1>
+      <p>Explore premium shopping, dining, entertainment & more in the heart of Hyderabad. Discover a world of delight at every corner.</p>
+      <div class="hero-btn"><button onclick="scrollToSection('offers')">View Offers</button></div>
+    </div>
+  </section>
+</section>
+  <section id="features">
+    <div class="container">
+      <div class="feature-image animate delay-3">
+        <img src="https://images.unsplash.com/photo-1580793241553-e9f1cce181af?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bWFsbHxlbnwwfHwwfHx8MA%3D%3D" alt="Lulu Mall Hyderabad"/>
+      </div>
+      <div class="feature-text animate delay-4">
+        <h2>About Lulu Mall Hyderabad</h2>
+        <p>
+          Lulu Mall Hyderabad is one of the largest and most vibrant malls in the region. With over 250+ brands, a grand multiplex, and a vast entertainment zone,
+          it’s not just a place to shop — it’s a destination. We host fashion shows, live performances, festivals, and community events all year round.
+        </p>
+        <p>
+          Located in the heart of the city with excellent connectivity, the mall features top-tier restaurants, children’s zones, interactive gaming experiences, and much more.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="offers">
+    <div class="container">
+      <h2 class="animate delay-1">Current Offers & Events</h2>
+      <div class="offer-cards">
+        <div class="offer-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1481437156560-3205f6a55735?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bWFsbHxlbnwwfHwwfHx8MA%3D%3D" alt="Offer 1"/>
+          </div>
+          <div class="card-content">
+            <h3>Fashion Fiesta</h3>
+            <div class="meta">All Stores | 10:00 AM – 10:00 PM</div>
+            <p>Avail flat 30–70% off across brands. Plus lucky draws and gift vouchers for early shoppers.</p>
+            <button class="btn">Explore</button>
+          </div>
+        </div>
+        <div class="offer-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1559171667-74fe3499b5ba?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bWFsbHxlbnwwfHwwfHx8MA%3D%3D" alt="Offer 2"/>
+          </div>
+          <div class="card-content">
+            <h3>Food Carnival</h3>
+            <div class="meta">Food Court | 11:00 AM – 11:00 PM</div>
+            <p>Delight your taste buds with special combos, discounts, and live cooking demos from top chefs.</p>
+            <button class="btn">See Menu</button>
+          </div>
+        </div>
+        <div class="offer-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1516274626895-055a99214f08?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8bWFsbHxlbnwwfHwwfHx8MA%3D%3D" alt="Offer 3"/>
+          </div>
+          <div class="card-content">
+            <h3>Kids & Family Weekend</h3>
+            <div class="meta">Entertainment Zone | 10:00 AM – 08:00 PM</div>
+            <p>Fun workshops, magic shows, virtual reality games, and more. Don’t miss the big weekend bash!</p>
+            <button class="btn">Join Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="amenities">
+    <div class="container">
+      <h2>What Awaits You</h2>
+      <div class="amenities-list">
+        <div class="amenity">
+          <i class="fas fa-shopping-bag"></i>
+          <h4>Retail Brands</h4>
+          <p>Top national & international brands under one roof.</p>
+        </div>
+        <div class="amenity">
+          <i class="fas fa-utensils"></i>
+          <h4>Dining & Cafes</h4>
+          <p>Extensive food court & premium restaurants.</p>
+        </div>
+        <div class="amenity">
+          <i class="fas fa-film"></i>
+          <h4>Multiplex Cinema</h4>
+          <p>Latest blockbusters & comfortable viewing experience.</p>
+        </div>
+        <div class="amenity">
+          <i class="fas fa-child"></i>
+          <h4>Kids Zone</h4>
+          <p>Interactive & fun activities for children.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="contact" style="padding: var(--section-padding) 0; background: var(--white);">
+    <div class="container">
+      <h2 class="animate delay-1">Get in Touch</h2>
+      <p class="animate delay-2">Have a query or need assistance? Reach out to us or visit us directly.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 30px;">
+        <div style="flex: 1 1 300px;">
+          <p><strong>Address:</strong><br>
+             Lulu Mall Hyderabad<br>
+             XYZ Road, Hyderabad, Telangana<br>
+             India – 5000XX</p>
+          <p><strong>Email:</strong> <a href="mailto:info@lulumall.in">info@lulumall.in</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+91XXXXXXXXXX">+91 XXXXXXXXXX</a></p>
+        </div>
+        <div style="flex: 1 1 300px;">
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=...Hyderabad embed link..."
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Us</h3>
+        <p>Lulu Mall is a pioneering retail developer and operator in India, offering world-class shopping, entertainment, and community experiences.</p>
+        <a href="#">Read More</a>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="#">Careers</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Support</a>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+      </div>
+      <div class="footer-section">
+        <h3>Newsletter</h3>
+        <p>Subscribe to get latest offers & updates</p>
+        <form id="newsletterForm">
+          <input type="email" placeholder="Your Email" style="padding:10px; width: 80%; border-radius:5px; border:1px solid #555;">
+          <button type="submit" style="padding:10px 20px; background: var(--primary-color); color: var(--white); border:none; border-radius:5px; margin-top:10px; cursor:pointer;">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Lulu Mall. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    
+      const hamburgerMenu = document.getElementById('hamburgerMenu');
+      const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+      const mobileNavSidebar = document.getElementById('mobileNavSidebar');
+      const mobileNavClose = document.getElementById('mobileNavClose');
+
+      hamburgerMenu.addEventListener('click', () => {
+        mobileNavOverlay.classList.add('active');
+        mobileNavSidebar.classList.add('active');
+        document.body.style.overflowY = 'hidden';
+      });
+      mobileNavClose.addEventListener('click', () => {
+        mobileNavOverlay.classList.remove('active');
+        mobileNavSidebar.classList.remove('active');
+        document.body.style.overflowY = 'auto';
+      });
+      mobileNavOverlay.addEventListener('click', () => {
+        mobileNavOverlay.classList.remove('active');
+        mobileNavSidebar.classList.remove('active');
+        document.body.style.overflowY = 'auto';
+      });
+
+      const loc = document.getElementById('locationsDropdown');
+      loc.addEventListener('click', (e) => {
+        loc.classList.toggle('active');
+      });
+      window.addEventListener('click', (e) => {
+        if (!e.target.closest('#locationsDropdown')) {
+          loc.classList.remove('active');
+        }
+      });
+
+
+      window.scrollToSection = function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      const newsletterForm = document.getElementById('newsletterForm');
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Subscribed! (This is a placeholder form.)');
+        newsletterForm.reset();
+      });
+    });
+  </script>
+
+</body>
+</html>

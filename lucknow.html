@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lulu Mall Lucknow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #ff5733;
+      --secondary-color: #6c757d;
+      --light-bg: #f8f9fa;
+      --dark-text: #343a40;
+      --navbar-bg: #ffffff;
+      --footer-bg: #222222;
+      --card-bg: #ffffff;
+      --accent-2: #ffe8e0;
+      --section-padding: 60px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: var(--primary-color);
+    }
+    ul {
+      list-style: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .animate {
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+    .delay-1 { animation-delay: 0.3s; }
+    .delay-2 { animation-delay: 0.6s; }
+    .delay-3 { animation-delay: 0.9s; }
+    .delay-4 { animation-delay: 1.2s; }
+    .delay-5 { animation-delay: 1.5s; }
+
+    header.header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: var(--navbar-bg);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      top: 0;
+      z-index: 100;
+    }
+    .header-top .logo img {
+      height: 50px;
+    }
+    .header-top .logo span {
+      display: block;
+      font-size: 0.8em;
+      color: var(--secondary-color);
+    }
+    .header-top .locations {
+      position: relative;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .header-top .locations:hover {
+      background: #f0f0f0;
+    }
+    .header-top .locations .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--navbar-bg);
+      right: 0;
+      top: 100%;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      z-index: 200;
+    }
+    .header-top .locations.active .dropdown-content {
+      display: block;
+    }
+    .header-top .locations .dropdown-content a {
+      padding: 12px 16px;
+      display: block;
+      color: var(--dark-text);
+      transition: background 0.2s;
+    }
+    .header-top .locations .dropdown-content a:hover {
+      background: #f1f1f1;
+    }
+
+    nav.main-nav-container {
+      background: var(--navbar-bg);
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+    }
+    .hamburger-menu {
+      display: none;
+      font-size: 1.8rem;
+      color: var(--dark-text);
+      cursor: pointer;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-links li a {
+      color: var(--dark-text);
+      font-weight: 600;
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s, border 0.3s;
+    }
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .mobile-nav-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 300;
+    }
+    .mobile-nav-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+    .mobile-nav-sidebar {
+      position: fixed;
+      top: 0; left: -300px;
+      width: 300px; height: 100%;
+      background: var(--navbar-bg);
+      transition: left 0.3s;
+      z-index: 301;
+      padding-top: 60px;
+    }
+    .mobile-nav-sidebar.active {
+      left: 0;
+    }
+    .mobile-nav-close {
+      position: absolute;
+      top: 15px; right: 15px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--dark-text);
+    }
+    .mobile-nav-links {
+      padding: 20px;
+    }
+    .mobile-nav-links li {
+      margin-bottom: 20px;
+    }
+    .mobile-nav-links li a {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .hero-section {
+      width: 100%;
+      height: 65vh;
+      background: url('lucknow-mall-hero.jpg') no-repeat center/cover;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--white);
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 120px;
+      background: linear-gradient(to top, var(--light-bg), transparent);
+    }
+    .hero-text {
+      text-align: center;
+      z-index: 1;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+      animation-delay: 0.8s;
+    }
+    .hero-btn {
+      margin-top: 25px;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+      animation-delay: 1.1s;
+    }
+    .hero-btn button {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .hero-btn button:hover {
+      background: #e0462a;
+    }
+
+    #about {
+      padding: var(--section-padding) 0;
+      background: var(--white);
+    }
+    #about .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+    #about .about-image {
+      flex: 1 1 400px;
+      overflow: hidden;
+    }
+    #about .about-image img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.4s;
+    }
+    #about .about-image:hover img {
+      transform: scale(1.05);
+    }
+    #about .about-text {
+      flex: 1 1 400px;
+    }
+    #about .about-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeIn 1s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+    #about .about-text p {
+      line-height: 1.8;
+      color: var(--secondary-color);
+      opacity: 0;
+      animation: fadeIn 1s ease-out forwards;
+      animation-delay: 0.8s;
+    }
+
+    #offers {
+      padding: var(--section-padding) 0;
+      background: var(--light-bg);
+    }
+    #offers h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .offer-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .offer-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 320px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+    }
+    .offer-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .offer-card:nth-child(1) { animation: slideInLeft 0.8s ease-out forwards; animation-delay: 0.5s; }
+    .offer-card:nth-child(2) { animation: fadeIn 0.8s ease-out forwards; animation-delay: 0.8s; }
+    .offer-card:nth-child(3) { animation: slideInRight 0.8s ease-out forwards; animation-delay: 1.1s; }
+    .offer-card .card-image {
+      height: 200px;
+      overflow: hidden;
+    }
+    .offer-card .card-image img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .offer-card:hover .card-image img {
+      transform: scale(1.05);
+    }
+    .offer-card .card-content {
+      padding: 20px;
+    }
+    .offer-card .card-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .offer-card .card-content .meta {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: var(--secondary-color);
+    }
+    .offer-card .card-content p {
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      color: var(--dark-text);
+    }
+    .offer-card .card-content .btn {
+      display: inline-block;
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 10px 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .offer-card .card-content .btn:hover {
+      background: #e0462a;
+    }
+
+    #book-ticket {
+      padding: var(--section-padding) 0;
+      background: var(--white);
+      text-align: center;
+    }
+    #book-ticket h2 {
+      font-size: 2.4rem;
+      margin-bottom: 25px;
+      color: var(--dark-text);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .ticket-form {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--accent-2);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+      animation-delay: 0.5s;
+    }
+    .ticket-form .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    .ticket-form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--dark-text);
+    }
+    .ticket-form input, .ticket-form select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    .ticket-form button {
+      margin-top: 20px;
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .ticket-form button:hover {
+      background: #e0462a;
+    }
+
+    #amenities {
+      padding: var(--section-padding) 0;
+      background: var(--light-bg);
+      text-align: center;
+    }
+    #amenities h2 {
+      font-size: 2.4rem;
+      margin-bottom: 30px;
+      color: var(--dark-text);
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+    }
+    .amenities-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .amenity {
+      flex: 0 0 180px;
+      background: var(--white);
+      border-radius: 10px;
+      padding: 30px 20px;
+      transition: transform 0.3s;
+      opacity: 0;
+      animation: fadeInUp 0.8s forwards;
+    }
+    .amenity:nth-child(1) { animation-delay: 0.4s; }
+    .amenity:nth-child(2) { animation-delay: 0.6s; }
+    .amenity:nth-child(3) { animation-delay: 0.8s; }
+    .amenity:nth-child(4) { animation-delay: 1.0s; }
+    .amenity:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .amenity i {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+    }
+    .amenity h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .amenity p {
+      font-size: 0.9rem;
+      color: var(--secondary-color);
+    }
+
+    #contact {
+      padding: var(--section-padding) 0;
+      background: var(--white);
+    }
+    #contact h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: var(--dark-text);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    #contact p {
+      margin-bottom: 30px;
+      color: var(--secondary-color);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 0.3s;
+    }
+    .map-container {
+      border-radius: 10px;
+      overflow: hidden;
+      height: 260px;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      background: var(--footer-bg);
+      color: var(--white);
+      padding: var(--section-padding) 0 30px;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .footer-section {
+      flex: 1;
+      min-width: 260px;
+    }
+    .footer-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+    .footer-section a {
+      color: #ccc;
+      display: block;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+    .footer-section a:hover {
+      color: var(--primary-color);
+    }
+    .footer-section p {
+      color: #bbb;
+      margin-bottom: 10px;
+    }
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #444;
+      font-size: 0.9rem;
+      color: #aaa;
+      text-align: center;
+    }
+
+    @media (max-width: 992px) {
+      .nav-links { display: none; }
+      .hamburger-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      #about .container { flex-direction: column; }
+      .offer-cards { flex-direction: column; }
+      .amenities-list { flex-direction: column; }
+    }
+    @media (max-width: 576px) {
+      .hero-text h1 { font-size: 2.5rem; }
+      .hero-text p { font-size: 1rem; }
+      .amenity { flex: 1 1 140px; padding: 20px; }
+    }
+    .ar {
+    background-image: url("https://media.istockphoto.com/id/1012166962/photo/empty-shopping-centre-in-sunset-dubai.webp?a=1&b=1&s=612x612&w=0&k=20&c=z9PvanL3xWs_JQtve1vHhtiSA93eQba-nN1yzSpxWcw=");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+  </style>
+</head>
+<body>
+  <section class="ar">
+ <header class="header-top animate-on-load">
+        <div class="logo">
+            <img src="https://www.kochi.lulumall.in/wp-content/uploads/2024/08/cropped-lulukochilogo.png" alt="Lulu Mall Logo">
+            <span>World of Happiness</span>
+            <span>Kochi</span>
+        </div>
+        <div class="locations" id="locationsDropdown">
+            <span>Locations</span> <i class="fas fa-chevron-down"></i>
+            <div class="dropdown-content">
+                <a href="kochi.html">Kochi</a>
+                <a href="bengaluru.html">Bengaluru</a>
+                <a href="lucknow.html">Lucknow</a>
+                <a href="hyderabad.html">Hyderabad</a>
+                </div>
+        </div>
+    </header>
+
+    <nav class="main-nav-container animate-on-load">
+        <div class="main-nav container">
+            <div class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Dine</a></li>
+                <li><a href="#">Entertainment</a></li>
+                <li><a href="#">Offers</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Movies</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav-sidebar" id="mobileNavSidebar">
+    <div class="mobile-nav-close" id="mobileNavClose"><i class="fas fa-times"></i></div>
+    <ul class="mobile-nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#book-ticket">Book Ticket</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <section class="hero-section">
+    <div class="hero-text">
+      <h1>Welcome to Lulu Mall Lucknow</h1>
+      <p>Discover a vibrant blend of shopping, entertainment, dining & events in the heart of Lucknow.</p>
+      <div class="hero-btn"><button onclick="scrollToSection('offers')">Explore Offers</button></div>
+    </div>
+  </section>
+</section>
+  <section id="about">
+    <div class="container">
+      <div class="about-image animate delay-3">
+        <img src="https://media.istockphoto.com/id/460517841/photo/central-souq-mega-mall-of-sharjah.jpg?s=612x612&w=0&k=20&c=4btle1qSSPogkQ4vbyb7yCtSYMEtLnDR2kjZqmk9fqU=" alt="Lulu Mall Lucknow"/>
+      </div>
+      <div class="about-text animate delay-4">
+        <h2>About Lulu Mall Lucknow</h2>
+        <p>
+          Lulu Mall Lucknow is set to be one of the premier retail and lifestyle destinations in Uttar Pradesh, offering world-class shopping, dining, and entertainment. With international brands, a multiplex cinema, children's zones, and extensive event spaces, Lulu Lucknow aims to redefine the experience of leisure and lifestyle.
+        </p>
+        <p>
+          Located at a prime junction in Lucknow, the mall is designed to host concerts, fashion shows, cultural events, and periodic festivals — making it a hub for the community and visitors alike.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="offers">
+    <div class="container">
+      <h2 class="animate delay-1">Current Offers & Events</h2>
+      <div class="offer-cards">
+        <div class="offer-card">
+          <div class="card-image">
+            <img src="https://media.istockphoto.com/id/2233956863/photo/riyadh-downtown-saudi-arabia-with-boutiques-illuminated-storefronts-during-evening-in-middle.jpg?s=612x612&w=0&k=20&c=TlY5gAHlzNG3624XcoralajE03D0qlGEDvb4LeA7U4k=" alt="Offer 1" />
+          </div>
+          <div class="card-content">
+            <h3>Opening Grand Sale</h3>
+            <div class="meta">All Outlets | 10 AM – 10 PM</div>
+            <p>Celebrate our opening with up to 70% off across brands, freebies for first 500 shoppers, and fun giveaways.</p>
+            <button class="btn">Know More</button>
+          </div>
+        </div>
+        <div class="offer-card">
+          <div class="card-image">
+            <img src="https://media.istockphoto.com/id/492905063/photo/brunei-darussalam.jpg?s=612x612&w=0&k=20&c=u96ndJcJHeTcQO_m8GxlbvafkddEFT0SqGqmJlHrSoo=" alt="Offer 2" />
+          </div>
+          <div class="card-content">
+            <h3>Culinary Fest</h3>
+            <div class="meta">Food Court | 11 AM – 11 PM</div>
+            <p>Taste special menus, chef live demos, and discounts from restaurants and cafes.</p>
+            <button class="btn">See Menu</button>
+          </div>
+        </div>
+        <div class="offer-card">
+          <div class="card-image">
+            <img src="https://media.istockphoto.com/id/483370885/photo/mall-interior.jpg?s=612x612&w=0&k=20&c=I9thDLCvPLpK5up0I1NcOBAi_yuS3Vkbg6trUfjcuhQ=" alt="Offer 3" />
+          </div>
+          <div class="card-content">
+            <h3>Weekend Family Fun</h3>
+            <div class="meta">Entertainment Zone | 10 AM – 8 PM</div>
+            <p>Magic shows, virtual games, kids zone, workshops & more. Fun for all ages!</p>
+            <button class="btn">Join Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="amenities">
+    <div class="container">
+      <h2>What You’ll Experience</h2>
+      <div class="amenities-list">
+        <div class="amenity">
+          <i class="fas fa-shopping-bag"></i>
+          <h4>Top Brands</h4>
+          <p>International & national labels under one roof</p>
+        </div>
+        <div class="amenity">
+          <i class="fas fa-utensils"></i>
+          <h4>Food & Dining</h4>
+          <p>Cafés, restaurants, and food court options</p>
+        </div>
+        <div class="amenity">
+          <i class="fas fa-film"></i>
+          <h4>Multiplex Cinema</h4>
+          <p>Latest releases in premium halls</p>
+        </div>
+        <div class="amenity">
+          <i class="fas fa-child"></i>
+          <h4>Kids & Play Zone</h4>
+          <p>Fun games, workshops and interactive play</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book-ticket">
+    <div class="container">
+      <h2>Book Your Event Pass / Ticket</h2>
+      <form class="ticket-form" id="ticketForm">
+        <div class="form-group">
+          <label for="fullName">Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label for="emailAddr">Email</label>
+          <input type="email" id="emailAddr" name="emailAddr" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <label for="phoneNo">Phone</label>
+          <input type="tel" id="phoneNo" name="phoneNo" placeholder="Your Phone" required>
+        </div>
+        <div class="form-group">
+          <label for="eventSelect">Select Event / Offer</label>
+          <select id="eventSelect" name="eventSelect" required>
+            <option value="">-- Select --</option>
+            <option value="opening_sale">Opening Grand Sale</option>
+            <option value="culinary_fest">Culinary Fest</option>
+            <option value="family_fun">Weekend Family Fun</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ticketsCount">Number of Tickets</label>
+          <input type="number" id="ticketsCount" name="ticketsCount" min="1" max="10" value="1" required>
+        </div>
+        <button type="submit">Book Now</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact & Visit Us</h2>
+      <p>For queries, directions or assistance, reach out or come visit us.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 30px;">
+        <div style="flex: 1 1 300px;">
+          <p><strong>Address:</strong><br>
+             Lulu Mall Lucknow<br>
+             Prime Location, Lucknow, Uttar Pradesh<br>
+             India – 2260XX</p>
+          <p><strong>Email:</strong> <a href="mailto:info@lulumall.in">info@lulumall.in</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+91XXXXXXXXXX">+91 XXXXXXXXXX</a></p>
+        </div>
+        <div style="flex: 1 1 300px;">
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=...Lucknow embed link..."
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Lulu</h3>
+        <p>Lulu Mall is a pioneer in retail development in India. In Lucknow, we aim to bring a premium, holistic retail & lifestyle experience — combining shopping, entertainment, dining, and community events into one destination.</p>
+        <a href="#">Learn more</a>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="#">Careers</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Support</a>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+      </div>
+      <div class="footer-section">
+        <h3>Newsletter</h3>
+        <p>Stay updated with latest offers & events</p>
+        <form id="newsletterForm">
+          <input type="email" placeholder="Your Email" style="padding:10px; width:80%; border-radius:5px; border:1px solid #555;">
+          <button type="submit" style="padding:10px 20px; background: var(--primary-color); color: var(--white); border:none; border-radius:5px; margin-top:10px; cursor:pointer;">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Lulu Mall Lucknow. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const hamburger = document.getElementById('hamburgerMenu');
+      const overlay = document.getElementById('mobileNavOverlay');
+      const sidebar = document.getElementById('mobileNavSidebar');
+      const closeBtn = document.getElementById('mobileNavClose');
+
+      hamburger.addEventListener('click', () => {
+        overlay.classList.add('active');
+        sidebar.classList.add('active');
+        document.body.style.overflowY = 'hidden';
+      });
+      closeBtn.addEventListener('click', () => {
+        overlay.classList.remove('active');
+        sidebar.classList.remove('active');
+        document.body.style.overflowY = 'auto';
+      });
+      overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+        sidebar.classList.remove('active');
+        document.body.style.overflowY = 'auto';
+      });
+
+      const loc = document.getElementById('locationsDropdown');
+      loc.addEventListener('click', () => {
+        loc.classList.toggle('active');
+      });
+      window.addEventListener('click', e => {
+        if (!e.target.closest('#locationsDropdown')) {
+          loc.classList.remove('active');
+        }
+      });
+
+      window.scrollToSection = function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      const ticketForm = document.getElementById('ticketForm');
+      ticketForm.addEventListener('submit', e => {
+        e.preventDefault();
+        alert('Your ticket booking is confirmed! (This is a placeholder.)');
+        ticketForm.reset();
+      });
+
+
+      const newsletterForm = document.getElementById('newsletterForm');
+      newsletterForm.addEventListener('submit', e => {
+        e.preventDefault();
+        alert('Subscribed! (Demo form)');
+        newsletterForm.reset();
+      });
+    });
+  </script>
+
+</body>
+</html>

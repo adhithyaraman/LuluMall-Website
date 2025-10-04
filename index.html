@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lulu Malls India - World of Happiness</title>
+  <style>
+    :root {
+      --dark-gray: #121212;
+      --light-text: #ffffff;
+      --accent-color: #ff5733;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--dark-gray);
+      color: var(--light-text);
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #video-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    #bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      filter: brightness(0.9);
+    }
+
+    .content-wrapper {
+      text-align: center;
+      padding: 50px;
+      border-radius: 15px;
+      animation: slideUp 1.2s ease-out;
+    }
+
+    .welcome-text {
+      font-size: 1rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      animation: fadeIn 1.5s ease-out forwards, shimmer 2s infinite linear;
+      opacity: 0;
+    }
+
+    .main-title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 40px;
+      animation: fadeIn 1.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .mall-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .mall-item {
+      width: 120px;
+      text-align: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .mall-item:nth-child(1) { animation-delay: 1s; }
+    .mall-item:nth-child(2) { animation-delay: 1.2s; }
+    .mall-item:nth-child(3) { animation-delay: 1.4s; }
+    .mall-item:nth-child(4) { animation-delay: 1.6s; }
+
+    .mall-image-wrapper {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      border: 4px solid transparent;
+      transition: all 0.4s ease;
+    }
+
+    .mall-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mall-city {
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .mall-item:hover .mall-image-wrapper {
+      transform: scale(1.1) rotate(2deg);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    }
+
+    .view-website-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+
+    .mall-item:hover .view-website-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        text-shadow: 0 0 5px #fff;
+      }
+      50% {
+        text-shadow: 0 0 15px var(--accent-color);
+      }
+      100% {
+        text-shadow: 0 0 5px #fff;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mall-item {
+        width: 100px;
+      }
+
+      .main-title {
+        font-size: 2rem;
+      }
+
+      .content-wrapper {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="video-container">
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="video.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+
+  <div class="content-wrapper">
+    <p class="welcome-text">Welcome to Lulu Malls India</p>
+    <h1 class="main-title">World of Happiness</h1>
+
+    <div class="mall-list">
+      <div class="mall-item" data-url="kochi.html">
+        <div class="mall-image-wrapper">
+          <img src="https://www.lulumall.in/wp-content/uploads/2022/12/lulu-Kochi.jpg" alt="Kochi Mall" class="mall-image" />
+          <div class="view-website-overlay">View Website</div>
+        </div>
+        <p class="mall-city">Kochi</p>
+      </div>
+
+      <div class="mall-item" data-url="bengaluru.html">
+        <div class="mall-image-wrapper">
+          <img src="https://www.lulumall.in/wp-content/uploads/2022/12/globalmalls.jpg" alt="Bengaluru Mall" class="mall-image" />
+          <div class="view-website-overlay">View Website</div>
+        </div>
+        <p class="mall-city">Bengaluru</p>
+      </div>
+
+      <div class="mall-item" data-url="lucknow.html">
+        <div class="mall-image-wrapper">
+          <img src="https://www.lulumall.in/wp-content/uploads/2022/12/lulu-Lucknow.jpg" alt="Lucknow Mall" class="mall-image" />
+          <div class="view-website-overlay">View Website</div>
+        </div>
+        <p class="mall-city">Lucknow</p>
+      </div>
+
+      <div class="mall-item" data-url="hyderabad.html">
+        <div class="mall-image-wrapper">
+          <img src="https://www.lulumall.in/wp-content/uploads/2023/09/Front-facade_Lulu-Hyd-1.jpeg" alt="Hyderabad Mall" class="mall-image" />
+          <div class="view-website-overlay">View Website</div>
+        </div>
+        <p class="mall-city">Hyderabad</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mallItems = document.querySelectorAll('.mall-item');
+
+      mallItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const targetUrl = item.getAttribute('data-url');
+          if (targetUrl) {
+            window.location.href = targetUrl;
+          }
+        });
+      });
+
+  
+      const bgVideo = document.getElementById('bg-video');
+      if (bgVideo) {
+        bgVideo.play().catch(err => {
+          console.warn('Autoplay failed:', err);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
